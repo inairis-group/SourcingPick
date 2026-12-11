@@ -1009,7 +1009,7 @@ export function PricingBoard({ lang }: { lang: Locale }) {
                     {t[121]}
                   </p>
                 </div>
-                <div style={{ "display": "flex", "gap": "18px", "alignItems": "stretch" }}>
+                <div className="sp-rate-row" style={{ "display": "flex", "gap": "18px", "alignItems": "stretch" }}>
                   <div style={{ "flex": "1", "minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "8px", "padding": "var(--sp-pad-26-26, 26px 26px)", "borderRadius": "20px", "background": "#162456", "border": "1px solid rgba(255,255,255,0.14)", "boxSizing": "content-box" }}>
                     <span style={{ "display": "flex", "alignItems": "center", "minHeight": "48px", "fontFamily": "'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace", "fontSize": "var(--sp-fs-40, 40px)", "fontWeight": "600", "lineHeight": "1.1", "color": "#FFC247" }}>
                       {t[122]}

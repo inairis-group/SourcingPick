@@ -1002,6 +1002,28 @@ def _price_exclusions_card(el: Element) -> bool:
     )
 
 
+def _rate_row(el: Element) -> bool:
+    """"Notre rémunération": the figures (2 %, 3 %, Prix annoncé, Aucun) drawn
+    as a row of equal cards that never wraps. On a phone each card would be
+    some 70px wide and its words would break letter by letter; .sp-rate-row
+    stacks them."""
+    if el.tag != "div" or not _has(el, "display: flex") or _has(el, "flex-direction: column"):
+        return False
+    cards = kids(el)
+
+    def is_card(c: Element) -> bool:
+        first = next(iter(kids(c)), None)
+        return (
+            c.tag == "div"
+            and _has(c, "flex: 1", "min-width: 0")
+            and first is not None
+            and first.tag == "span"
+            and "JetBrains Mono" in _style(first)
+        )
+
+    return len(cards) >= 3 and all(is_card(c) for c in cards)
+
+
 DECORATIONS: dict[str, list[tuple]] = {
     # Where DeliverySimulator writes the figures it computes.
     "Livraisons": [
@@ -1028,7 +1050,11 @@ DECORATIONS: dict[str, list[tuple]] = {
     ],
     "Comment-ca-marche": [(_is_how_row, "sp-how-row", 6)],
     # Moved under their illustrations by MOVES; this keeps them in flow there.
-    "Tarifs": [(_offer_tag, "sp-offer-tag", 3), (_price_exclusions_card, "sp-solo-card", 1)],
+    "Tarifs": [
+        (_offer_tag, "sp-offer-tag", 3),
+        (_price_exclusions_card, "sp-solo-card", 1),
+        (_rate_row, "sp-rate-row", 1),
+    ],
     "Contact": [(_is_contact_aside_art, "sp-contact-art", 2)],
     "404": [(_is_not_found_numeral, "sp-404-numeral", 1)],
 }
