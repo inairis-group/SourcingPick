@@ -10,6 +10,7 @@
     "check:use-server": "tsx scripts/check-use-server.ts",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
+    "audit:origine": "node scripts/audit-origine.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "design:port": "python3 scripts/design/port.py",

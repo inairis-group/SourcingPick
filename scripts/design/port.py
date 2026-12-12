@@ -1024,6 +1024,25 @@ def _rate_row(el: Element) -> bool:
     return len(cards) >= 3 and all(is_card(c) for c in cards)
 
 
+def _mode_row(el: Element) -> bool:
+    """"Prix de livraison": one transport mode (Avion, Camion, Bateau, Train)
+    as a 44px icon, its name and line, then the price pinned right. On a phone
+    the price leaves the text some 70px and "recommandons" breaks mid-word;
+    .sp-mode-row drops the price under the text."""
+    if el.tag != "div" or not _has(el, "display: flex") or _has(el, "flex-direction: column"):
+        return False
+    k = kids(el)
+    return (
+        len(k) == 3
+        and k[0].tag == "span"
+        and _has(k[0], "width: 44px", "height: 44px")
+        and k[1].tag == "div"
+        and _has(k[1], "flex: 1", "min-width: 0")
+        and k[2].tag == "div"
+        and _has(k[2], "flex-shrink: 0", "flex-direction: column", "align-items: flex-end")
+    )
+
+
 DECORATIONS: dict[str, list[tuple]] = {
     # Where DeliverySimulator writes the figures it computes.
     "Livraisons": [
@@ -1054,6 +1073,7 @@ DECORATIONS: dict[str, list[tuple]] = {
         (_offer_tag, "sp-offer-tag", 3),
         (_price_exclusions_card, "sp-solo-card", 1),
         (_rate_row, "sp-rate-row", 1),
+        (_mode_row, "sp-mode-row", 4),
     ],
     "Contact": [(_is_contact_aside_art, "sp-contact-art", 2)],
     "404": [(_is_not_found_numeral, "sp-404-numeral", 1)],
