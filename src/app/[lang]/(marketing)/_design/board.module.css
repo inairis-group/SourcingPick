@@ -846,6 +846,19 @@
   grid-column: 1 / -1;
 }
 
+/* Tarifs, "Notre rémunération": the four figure cards share one row, which
+   on a phone leaves each card some 70px and breaks its words letter by
+   letter. They stack instead, each at its own height (inline `flex: 1`
+   beaten). */
+@media (max-width: 820px) {
+  .frame :global(.sp-rate-row) {
+    flex-direction: column;
+  }
+  .frame :global(.sp-rate-row) > :global(div) {
+    flex: 0 0 auto !important;
+  }
+}
+
 /* Numbered lists in the SEO pack's Markdown pages (seo-markdown.tsx): the
    sourcing steps' blue disc with a mono numeral, in place of the check. */
 .frame :global(.sp-md-ol) > li {
