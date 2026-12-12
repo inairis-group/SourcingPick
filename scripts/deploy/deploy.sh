@@ -26,7 +26,11 @@ F=$(grep -l "$MARKER" /etc/nginx/sites-enabled/* /etc/nginx/conf.d/* 2>/dev/null
 echo "Node $(node -v) · nginx : $F · version : $(git log --oneline -1)"
 
 say "1/5 Dépendances (npm ci)"
-npm ci || fail "npm ci"
+# --include=dev: the build needs the devDependencies (tsx for the "use server"
+# check, Tailwind's PostCSS plugin, TypeScript…). Without it, NODE_ENV=production
+# (or omit=dev) on the server drops them and `npm run build` stops on
+# "tsx: not found".
+npm ci --include=dev || fail "npm ci"
 
 say "2/5 Construction (npm run build) — le site actuel reste en ligne pendant ce temps"
 npm run build || fail "npm run build"
