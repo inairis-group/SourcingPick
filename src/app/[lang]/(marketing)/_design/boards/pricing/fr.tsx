@@ -162,7 +162,7 @@ export function PricingBoard({ lang }: { lang: Locale }) {
                     {t[26]}
                   </p>
                   <div style={{ "display": "flex", "flexDirection": "column" }}>
-                    <div style={{ "display": "flex", "alignItems": "center", "gap": "16px", "padding": "13px 0", "borderBottom": "1px solid rgba(255,255,255,0.14)" }}>
+                    <div className="sp-mode-row" style={{ "display": "flex", "alignItems": "center", "gap": "16px", "padding": "13px 0", "borderBottom": "1px solid rgba(255,255,255,0.14)" }}>
                       <span style={{ "flexShrink": "0", "display": "inline-flex", "width": "44px", "height": "44px", "borderRadius": "12px", "background": "rgba(141,178,255,0.14)", "alignItems": "center", "justifyContent": "center" }}>
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8DB2FF" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M10.5 4.5l-.5 6L3 14.5v2l7-2 .5 4-2 1.5V21l3.5-.9 3.5.9v-1.5l-2-1.5.5-4 7 2v-2l-7-4-.5-6a1.5 1.5 0 00-3 0z" />
@@ -183,7 +183,7 @@ export function PricingBoard({ lang }: { lang: Locale }) {
                         <span style={s[8][lang]}>{t[30]}</span>
                       </div>
                     </div>
-                    <div style={{ "display": "flex", "alignItems": "center", "gap": "16px", "padding": "13px 0", "borderBottom": "1px solid rgba(255,255,255,0.14)" }}>
+                    <div className="sp-mode-row" style={{ "display": "flex", "alignItems": "center", "gap": "16px", "padding": "13px 0", "borderBottom": "1px solid rgba(255,255,255,0.14)" }}>
                       <span style={{ "flexShrink": "0", "display": "inline-flex", "width": "44px", "height": "44px", "borderRadius": "12px", "background": "rgba(141,178,255,0.14)", "alignItems": "center", "justifyContent": "center" }}>
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8DB2FF" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M3 6h11v10H3z" />
@@ -210,7 +210,7 @@ export function PricingBoard({ lang }: { lang: Locale }) {
                         <span style={s[10][lang]}>{t[35]}</span>
                       </div>
                     </div>
-                    <div style={{ "display": "flex", "alignItems": "center", "gap": "16px", "padding": "14px 16px", "background": "rgba(31,143,85,0.16)", "border": "1px solid rgba(155,235,192,0.35)", "borderRadius": "16px", "margin": "4px 0" }}>
+                    <div className="sp-mode-row" style={{ "display": "flex", "alignItems": "center", "gap": "16px", "padding": "14px 16px", "background": "rgba(31,143,85,0.16)", "border": "1px solid rgba(155,235,192,0.35)", "borderRadius": "16px", "margin": "4px 0" }}>
                       <span style={{ "flexShrink": "0", "display": "inline-flex", "width": "44px", "height": "44px", "borderRadius": "12px", "background": "rgba(155,235,192,0.18)", "alignItems": "center", "justifyContent": "center" }}>
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9BEBC0" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M3 16l2 4h14l2-4z" />
@@ -236,7 +236,7 @@ export function PricingBoard({ lang }: { lang: Locale }) {
                         <span style={s[12][lang]}>{t[40]}</span>
                       </div>
                     </div>
-                    <div style={{ "display": "flex", "alignItems": "center", "gap": "16px", "padding": "13px 0", "borderBottom": "1px solid rgba(255,255,255,0.14)" }}>
+                    <div className="sp-mode-row" style={{ "display": "flex", "alignItems": "center", "gap": "16px", "padding": "13px 0", "borderBottom": "1px solid rgba(255,255,255,0.14)" }}>
                       <span style={{ "flexShrink": "0", "display": "inline-flex", "width": "44px", "height": "44px", "borderRadius": "12px", "background": "rgba(141,178,255,0.14)", "alignItems": "center", "justifyContent": "center" }}>
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8DB2FF" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <rect x="5" y="3" width="14" height="14" rx="3" />
