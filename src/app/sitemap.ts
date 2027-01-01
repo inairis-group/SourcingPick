@@ -3,14 +3,20 @@ import { locales } from "@/lib/i18n/config";
 import { sitePath } from "@/lib/i18n/site-paths";
 import { getSiteUrl, OTHER_APP_PAGES, PUBLIC_PAGES } from "@/lib/seo/site";
 import { SERVICE_PAGES } from "@/content/seo/service-pages";
-import { BLOG_ARTICLES } from "@/content/blog";
+import { articles } from "@/lib/blog/articles";
 
 /**
  * The sitemap of the whole host. Every language version of a page is listed
  * with all of its alternates (and the French address as x-default), which is
  * the hreflang form Google reads; French addresses are at the root.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Read again every minute (articles.ts). Once online, an error keeps the
+  // previous sitemap; a build must not depend on the other application.
+  const blog = await articles().catch((error: unknown) => {
+    if (process.env.NEXT_PHASE === "phase-production-build") return [];
+    throw error;
+  });
   const site = getSiteUrl();
   const lastModified = new Date();
   const abs = (path: string) => `${site}${path}`;
@@ -33,16 +39,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // French-only pages of the SEO pack: the service pages and the blog
   // (listed only once it has articles).
   const french = [
-    ...SERVICE_PAGES.map((p) => ({ route: `/services/${p.slug}`, changeFrequency: "weekly" as const, priority: 0.9 })),
-    ...(BLOG_ARTICLES.length
+    ...SERVICE_PAGES.map((p) => ({ route: `/services/${p.slug}`, changeFrequency: "weekly" as const, priority: 0.9, modified: lastModified })),
+    ...(blog.length
       ? [
-          { route: "/blog", changeFrequency: "weekly" as const, priority: 0.7 },
-          ...BLOG_ARTICLES.map((a) => ({ route: `/blog/${a.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
+          { route: "/blog", changeFrequency: "weekly" as const, priority: 0.7, modified: new Date(blog[0].publishedAt) },
+          ...blog.map((a) => ({ route: `/blog/${a.slug}`, changeFrequency: "monthly" as const, priority: 0.7, modified: new Date(a.updatedAt) })),
         ]
       : []),
-  ].map(({ route, changeFrequency, priority }) => ({
+  ].map(({ route, changeFrequency, priority, modified }) => ({
     url: abs(sitePath("fr", route)),
-    lastModified,
+    lastModified: modified,
     changeFrequency,
     priority,
   }));

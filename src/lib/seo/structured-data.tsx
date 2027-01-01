@@ -1,4 +1,5 @@
 import { WHATSAPP_NUMBER } from "@/lib/contact/whatsapp";
+import type { ArticleSummary } from "@/lib/blog/articles";
 import { getSiteUrl } from "./site";
 
 /**
@@ -58,6 +59,25 @@ export function faqJsonLd(pairs: ReadonlyArray<{ question: string; answer: strin
       name: question,
       acceptedAnswer: { "@type": "Answer", text: answer },
     })),
+  };
+}
+
+/** A blog article. Its author is the company: no person is named. */
+export function blogPostingJsonLd(article: ArticleSummary): Json {
+  const site = getSiteUrl();
+  const organization = { "@type": "Organization", "@id": `${site}/#organization`, name: "SourcingPick", url: `${site}/` };
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    mainEntityOfPage: `${site}/blog/${article.slug}`,
+    headline: article.title,
+    description: article.seoDescription,
+    image: `${site}${article.cover?.src ?? "/og.png"}`,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
+    inLanguage: "fr",
+    author: organization,
+    publisher: organization,
   };
 }
 

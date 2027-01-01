@@ -13,6 +13,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { sitePath } from "@/lib/i18n/site-paths";
 import { chromeFooter as content } from "./content/chromeFooter";
 import { LocaleRow } from "./locale-switch";
+import { BlogLink } from "../blog/_link";
 
 export function SiteFooter({ lang }: { lang: Locale }) {
   const t = content.text[lang];
@@ -79,6 +80,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
                   <Link href={sitePath(lang, "/faq")} style={{ "color": "#C3CDEB", "fontSize": "15px" }}>
                     {t[17]}
                   </Link>
+                  <BlogLink lang={lang} />
                   <a href={sitePath(lang, "/application")} style={{ "color": "#C3CDEB", "fontSize": "15px" }}>
                     {t[18]}
                   </a>

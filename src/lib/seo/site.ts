@@ -64,7 +64,7 @@ export const OTHER_APP_PRIVATE = [
   "/emails", "/journal", "/logs", "/parametres", "/paiements", "/sessions",
   "/societe", "/stock", "/statistiques", "/contrats", "/utilisateurs", "/agents",
   "/agent", "/commandes", "/demandes", "/gestion", "/imprimer", "/consulter",
-  "/signer", "/acces", "/aide", "/connexion", "/verification",
+  "/signer", "/acces", "/aide", "/connexion", "/verification", "/articles",
   // Added by the SEO pack: the sign-up and the usual private entry points.
   "/inscription", "/login", "/register", "/dashboard/", "/app/", "/espace-client/",
 ];
