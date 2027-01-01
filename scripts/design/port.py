@@ -1772,9 +1772,16 @@ def port_chrome(tokens: set[str]) -> None:
         replacer=chrome_replacer, decorate=decorate, tokens=tokens,
     )
     check_chrome()
+    # The blog is not in the canvas: its link (French, once an article is
+    # published) goes under the FAQ's.
+    faq = next(i for i, l in enumerate(flines) if 'sitePath(lang, "/faq")' in l)
+    end = next(i for i in range(faq, len(flines)) if flines[i].strip() == "</Link>")
+    indent = flines[end][: len(flines[end]) - len(flines[end].lstrip())]
+    flines.insert(end + 1, f"{indent}<BlogLink lang={{lang}} />")
     write(f"{BOARD_DIR}/site-footer.tsx", chrome_component(
         "SiteFooter", "chromeFooter", flines, fem, fstyles, fvalues,
-        extra='import { LocaleRow } from "./locale-switch";',
+        extra='import { LocaleRow } from "./locale-switch";\n'
+        'import { BlogLink } from "../blog/_link";',
         src="Main.dc.html — footer; identical on every artboard",
     ))
 
